@@ -168,7 +168,7 @@ int main(int argc, char *argv[]){
                 /* Send Subject header + blank line + body + "." */
                 int body_response = 0;
                 char bodyBuffer[CLI_LINE_MAX];
-snprintf(line, sizeof(line), "Subject:%.900s\n\n", climessage.subject);
+snprintf(line, sizeof(line), "Subject: %.900s\n\n", climessage.subject);
                 write_all(sockfd, line, strlen(line));
 
                 size_t start = 0;
