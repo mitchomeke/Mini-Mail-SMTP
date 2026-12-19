@@ -550,7 +550,7 @@ void handleFetch(ClientSession *s, int connfd, char *userName, char *line){
 
         MailMessage message;
         if (mailbox_fetch(userName, message_id, &message) < 0) {
-        snprintf(replyBuffer, sizeof(replyBuffer), "%d No such message\n",RELAYING_NOT_SUPPORTED);
+        snprintf(replyBuffer, sizeof(replyBuffer), "550 No such message\n");
         write_all(connfd, replyBuffer, strlen(replyBuffer));
         s->last_id = -1;
         return;
@@ -694,7 +694,7 @@ if (s->mode == MODE_COMMAND){
         handleList(s->in.fd, s);
         continue;
     }
-   else if (strncmp(line,"MAIL FROM:",10) == 0){
+   else if (strncmp(line,"MAIL FROM: ",10) == 0){
         if (s->relay_pending){
             flush_relay(s);
         }
@@ -702,7 +702,7 @@ if (s->mode == MODE_COMMAND){
         s->last_id = -1;
         continue;
     }
-   else if (strncmp(line,"RCPT TO:",8) == 0){
+   else if (strncmp(line,"RCPT TO: ",8) == 0){
         if (s->relay_pending){
             flush_relay(s);
         }
